@@ -1,0 +1,1838 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>北辰智界｜第一轮商业化访谈</title>
+  <style>
+    :root {
+      --bg: #090d14;
+      --panel: #111722;
+      --panel-2: #171f2c;
+      --panel-3: #0d131d;
+      --line: #293548;
+      --text: #edf3ff;
+      --muted: #95a3b8;
+      --accent: #7dd3fc;
+      --accent-2: #a7f3d0;
+      --warn: #fbbf24;
+      --danger: #fda4af;
+      --ok: #6ee7b7;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .28);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% -10%, rgba(56, 189, 248, .12), transparent 34rem),
+        radial-gradient(circle at 92% 8%, rgba(167, 243, 208, .08), transparent 28rem),
+        var(--bg);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    button, select, input, textarea {
+      color: var(--text);
+    }
+
+    button { cursor: pointer; }
+
+    a { color: var(--accent); }
+
+    .app {
+      width: min(1440px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .hero {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(23, 31, 44, .96), rgba(13, 19, 29, .9));
+      box-shadow: var(--shadow);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent-2);
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 42px);
+      line-height: 1.16;
+      letter-spacing: -.03em;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .save-badge {
+      flex: 0 0 auto;
+      min-width: 126px;
+      padding: 9px 12px;
+      border: 1px solid rgba(110, 231, 183, .22);
+      border-radius: 999px;
+      color: var(--ok);
+      background: rgba(110, 231, 183, .07);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .mode-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 22px;
+    }
+
+    .mode-label {
+      margin-right: 3px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .mode-button, .ghost-button, .step-button, .chip, .nav-button, .primary-button, .danger-button {
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel-2);
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+
+    .mode-button {
+      padding: 8px 13px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .mode-button:hover, .mode-button.active {
+      border-color: rgba(125, 211, 252, .6);
+      color: var(--text);
+      background: rgba(125, 211, 252, .1);
+    }
+
+    .privacy-note {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      color: var(--muted);
+      background: rgba(125, 211, 252, .06);
+      font-size: 13px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, .65fr);
+      gap: 20px;
+      margin-top: 20px;
+      align-items: start;
+    }
+
+    .form-shell, .side-panel, .answer-panel {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(17, 23, 34, .94);
+      box-shadow: var(--shadow);
+    }
+
+    .meta-card {
+      padding: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .meta-grid, .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .field > span, .field-label {
+      color: #c8d3e3;
+      font-size: 13px;
+      font-weight: 680;
+    }
+
+    .help {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      background: var(--panel-3);
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus, button:focus-visible {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(125, 211, 252, .14);
+      outline: none;
+    }
+
+    .steps {
+      display: grid;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      grid-template-columns: repeat(5, minmax(110px, 1fr));
+      gap: 8px;
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+    }
+
+    .step-button {
+      padding: 9px 10px;
+      color: var(--muted);
+      text-align: left;
+      white-space: nowrap;
+      background: var(--panel-3);
+    }
+
+    .step-button small {
+      display: block;
+      color: inherit;
+      opacity: .72;
+      font-size: 10px;
+    }
+
+    .step-button.active {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(125, 211, 252, .1);
+    }
+
+    .step-button.done {
+      border-color: rgba(110, 231, 183, .35);
+      color: var(--ok);
+    }
+
+    .step-panel {
+      display: none;
+      padding: 24px;
+    }
+
+    .step-panel.active { display: block; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-number {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      color: #06141d;
+      background: var(--accent);
+      font-weight: 850;
+    }
+
+    h2, h3, p { margin-top: 0; }
+
+    h2 {
+      margin-bottom: 6px;
+      font-size: 23px;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .section-description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .definition {
+      max-width: 310px;
+      padding: 10px 12px;
+      border: 1px solid rgba(251, 191, 36, .2);
+      border-radius: 10px;
+      color: #f9d98b;
+      background: rgba(251, 191, 36, .06);
+      font-size: 12px;
+    }
+
+    .subsection {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .platform-list, .repeat-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .platform-card, .repeat-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel-3);
+    }
+
+    .platform-head, .repeat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .platform-head label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 760;
+    }
+
+    .platform-head input[type="checkbox"] {
+      width: 20px;
+      min-height: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+    }
+
+    .platform-body, .repeat-body {
+      padding: 15px;
+    }
+
+    .platform-card.inactive {
+      opacity: .6;
+    }
+
+    .platform-card.inactive .platform-head {
+      border-bottom: 0;
+    }
+
+    .data-tag {
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: var(--panel-2);
+      font-size: 11px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .chip {
+      padding: 9px 12px;
+      color: var(--muted);
+      text-align: left;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .chip:hover {
+      border-color: rgba(125, 211, 252, .5);
+      color: var(--text);
+    }
+
+    .chip.selected {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(125, 211, 252, .12);
+    }
+
+    .chip.selected::before {
+      content: "✓";
+      margin-right: 6px;
+      color: var(--accent-2);
+    }
+
+    .add-button, .ghost-button, .danger-button {
+      padding: 9px 13px;
+    }
+
+    .add-button, .ghost-button {
+      color: var(--accent);
+      background: rgba(125, 211, 252, .06);
+    }
+
+    .danger-button {
+      color: var(--danger);
+      background: rgba(253, 164, 175, .04);
+    }
+
+    .compact-button {
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--line);
+      background: rgba(13, 19, 29, .96);
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    .nav-button, .primary-button {
+      padding: 10px 17px;
+    }
+
+    .nav-button {
+      color: var(--muted);
+    }
+
+    .primary-button {
+      border-color: transparent;
+      color: #06131a;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      font-weight: 800;
+    }
+
+    .primary-button:hover, .nav-button:hover, .ghost-button:hover {
+      transform: translateY(-1px);
+    }
+
+    .side-panel {
+      position: sticky;
+      top: 18px;
+      padding: 20px;
+    }
+
+    .progress-ring-wrap {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .progress-ring {
+      --progress: 0deg;
+      display: grid;
+      place-items: center;
+      width: 82px;
+      height: 82px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent) var(--progress), var(--line) 0);
+    }
+
+    .progress-ring::after {
+      content: "";
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--panel);
+    }
+
+    .progress-value {
+      position: absolute;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .progress-copy strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 17px;
+    }
+
+    .progress-copy span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .status-list, .warning-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .status-item, .warning-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      background: var(--panel-3);
+      font-size: 12px;
+    }
+
+    .status-item.done {
+      border-color: rgba(110, 231, 183, .2);
+      color: #c8f9e7;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      margin-top: 5px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+
+    .done .status-dot { background: var(--ok); }
+
+    .quality-box {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .quality-label {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: var(--warn);
+      background: rgba(251, 191, 36, .08);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .quality-label.ready {
+      color: var(--ok);
+      background: rgba(110, 231, 183, .08);
+    }
+
+    .warning-list {
+      max-height: 220px;
+      overflow: auto;
+    }
+
+    .warning-item {
+      border: 0;
+      padding: 5px 0;
+      background: transparent;
+    }
+
+    .warning-item::before {
+      content: "·";
+      color: var(--warn);
+      font-weight: 900;
+    }
+
+    .answer-panel {
+      margin-top: 20px;
+      overflow: hidden;
+    }
+
+    .answer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .answer-head h2 { margin: 0 0 3px; }
+
+    .answer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .answer-output {
+      width: 100%;
+      min-height: 470px;
+      margin: 0;
+      padding: 22px;
+      border: 0;
+      border-radius: 0;
+      color: #dbeafe;
+      background: #090e16;
+      font: 13px/1.7 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "PingFang SC", monospace;
+      white-space: pre-wrap;
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      padding: 13px 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 20;
+      max-width: calc(100% - 32px);
+      padding: 11px 16px;
+      border: 1px solid rgba(125, 211, 252, .35);
+      border-radius: 999px;
+      color: var(--text);
+      background: rgba(13, 19, 29, .96);
+      box-shadow: var(--shadow);
+      transform: translate(-50%, 18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s ease;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    .mode-quick .optional, .mode-quick .audit-only { display: none !important; }
+    .mode-standard .audit-only { display: none !important; }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .side-panel { position: static; }
+      .steps { grid-template-columns: repeat(5, minmax(124px, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .app {
+        width: min(calc(100% - 20px), 680px);
+        padding-top: 10px;
+      }
+
+      .hero, .step-panel { padding: 18px; }
+      .hero-top, .section-head, .answer-head { display: block; }
+      .save-badge { display: inline-block; margin-top: 14px; }
+      .meta-grid, .field-grid, .field-grid.three { grid-template-columns: 1fr; }
+      .definition { max-width: none; margin-top: 13px; }
+      .nav-row {
+        position: sticky;
+        bottom: 0;
+        z-index: 8;
+      }
+      .nav-button, .primary-button { flex: 1; }
+      .answer-actions { margin-top: 14px; }
+      .answer-actions button { flex: 1; }
+      .answer-output { min-height: 520px; padding: 16px; }
+    }
+  </style>
+</head>
+<body class="mode-standard">
+  <div class="app">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">广州北辰智界有限公司</p>
+          <h1>第一轮商业化访谈</h1>
+          <p class="hero-copy">用 5 个小步骤建立经营底盘。能查后台就填后台数据，暂时查不到可以选“估算”或“不清楚”；诚实的未知比猜一个精确数字更有价值。</p>
+        </div>
+        <div class="save-badge" id="saveStatus" aria-live="polite">本机自动保存</div>
+      </div>
+
+      <div class="mode-row" aria-label="填写深度">
+        <span class="mode-label">填写深度</span>
+        <button class="mode-button" type="button" data-mode="quick">快速 · 约5分钟</button>
+        <button class="mode-button active" type="button" data-mode="standard">标准 · 约8分钟</button>
+        <button class="mode-button" type="button" data-mode="audit">深入 · 约15分钟</button>
+      </div>
+
+      <div class="privacy-note">
+        <span aria-hidden="true">◉</span>
+        <span>回答只保存在这台设备的浏览器中，不会自动上传或发布。请勿填写账号密码、验证码、客户手机号等敏感信息；案例和用户原话请先脱敏。</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main class="form-shell">
+        <section class="meta-card" aria-labelledby="metaTitle">
+          <h3 id="metaTitle">先确认答题口径</h3>
+          <div class="meta-grid">
+            <label class="field">
+              <span>你的角色</span>
+              <select data-path="meta.role">
+                <option value="">请选择</option>
+                <option>创始人 / 负责人</option>
+                <option>合伙人</option>
+                <option>内容运营</option>
+                <option>商业化 / 销售</option>
+                <option>其他</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>数据截止日期</span>
+              <input type="date" data-path="meta.asOf">
+            </label>
+          </div>
+          <div class="subsection">
+            <div class="field-label">本次回答主要依据</div>
+            <p class="help">这会决定后续哪些内容能当事实，哪些只能当估算。</p>
+            <div class="chip-group" id="overallBasis"></div>
+          </div>
+        </section>
+
+        <nav class="steps" aria-label="访谈进度">
+          <button class="step-button active" type="button" data-step="0"><small>01</small>账号现状</button>
+          <button class="step-button" type="button" data-step="1"><small>02</small>用户需求</button>
+          <button class="step-button" type="button" data-step="2"><small>03</small>变现历史</button>
+          <button class="step-button" type="button" data-step="3"><small>04</small>团队资产</button>
+          <button class="step-button" type="button" data-step="4"><small>05</small>目标偏好</button>
+        </nav>
+
+        <section class="step-panel active" data-panel="0">
+          <div class="section-head">
+            <div>
+              <div class="section-number">1</div>
+              <h2>账号现状</h2>
+              <p class="section-description">每个平台只填 4 个区间和一个数据依据。默认列出已知在运营的平台，不运营的可关闭。</p>
+            </div>
+            <div class="definition"><strong>有效咨询：</strong>明确询问解决方案、价格、服务方式，或留下联系方式。普通点赞和泛泛评论不计。</div>
+          </div>
+          <div class="platform-list" id="platformList"></div>
+        </section>
+
+        <section class="step-panel" data-panel="1">
+          <div class="section-head">
+            <div>
+              <div class="section-number">2</div>
+              <h2>用户与需求证据</h2>
+              <p class="section-description">先记录用户真实信号，再做用户画像。最多选择 3 类主要受众。</p>
+            </div>
+            <div class="definition">“用户明确说过”“根据行为推断”“团队猜测”会被分开记录，不会混成事实。</div>
+          </div>
+
+          <div>
+            <div class="field-label">主要受众（最多 3 类）</div>
+            <div class="chip-group" id="audienceSegments"></div>
+          </div>
+
+          <div class="subsection">
+            <div class="field-label">你的判断依据（可多选）</div>
+            <div class="chip-group" id="audienceEvidence"></div>
+          </div>
+
+          <div class="subsection" id="demandEvidenceArea">
+            <div class="section-head">
+              <div>
+                <h3>需求证据</h3>
+                <p class="section-description">先添加 1 条最有代表性的评论、私信或沟通记录，可用忠实概述代替原文。</p>
+              </div>
+              <button class="ghost-button add-button" type="button" id="addDemand">＋ 再添加一条</button>
+            </div>
+            <div class="repeat-list" id="demandList"></div>
+          </div>
+        </section>
+
+        <section class="step-panel" data-panel="2">
+          <div class="section-head">
+            <div>
+              <div class="section-number">3</div>
+              <h2>历史变现尝试</h2>
+              <p class="section-description">真实付款和免费领取分开记录。没有尝试过是有效答案，不会继续追问成交明细。</p>
+            </div>
+          </div>
+
+          <div class="field-label">过去是否尝试过收费？</div>
+          <div class="chip-group" id="historyStatus"></div>
+
+          <div class="subsection" id="attemptArea" hidden>
+            <div class="section-head">
+              <div>
+                <h3>收费尝试</h3>
+                <p class="section-description">相同产品、相同价格的一轮测试记为一项。</p>
+              </div>
+              <button class="ghost-button add-button" type="button" id="addAttempt">＋ 再添加一次</button>
+            </div>
+            <div class="repeat-list" id="attemptList"></div>
+          </div>
+        </section>
+
+        <section class="step-panel" data-panel="3">
+          <div class="section-head">
+            <div>
+              <div class="section-number">4</div>
+              <h2>团队与可用资产</h2>
+              <p class="section-description">只计算现在真实存在、未来两周内能调用的资源，不把计划中的能力当现有资产。</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>当前稳定参与人数</span>
+              <select data-path="resources.teamSize">
+                <option value="">请选择</option>
+                <option>1人</option>
+                <option>2人</option>
+                <option>3–5人</option>
+                <option>6–10人</option>
+                <option>10人以上</option>
+                <option>不稳定 / 待确认</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>团队每周可用于商业化的总时间</span>
+              <select data-path="resources.weeklyHours">
+                <option value="">请选择</option>
+                <option>少于5小时</option>
+                <option>5–10小时</option>
+                <option>11–20小时</option>
+                <option>21–40小时</option>
+                <option>40小时以上</option>
+                <option>不清楚</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="subsection">
+            <div class="field-label">团队已具备的强项（最多 4 项）</div>
+            <div class="chip-group" id="teamStrengths"></div>
+          </div>
+
+          <div class="subsection">
+            <div class="field-label">当前已有资产（最多 5 项）</div>
+            <p class="help">选择“暂时没有 / 不清楚”时，不会把缺失误记为零。</p>
+            <div class="chip-group" id="assetTypes"></div>
+          </div>
+
+          <div class="subsection optional">
+            <div class="field-grid">
+              <label class="field">
+                <span>可触达私域规模</span>
+                <select data-path="resources.privateReach">
+                  <option value="">可稍后补充</option>
+                  <option>0</option>
+                  <option>少于100人</option>
+                  <option>100–500人</option>
+                  <option>501–2000人</option>
+                  <option>2000人以上</option>
+                  <option>未统计</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>可直接联系的企业关系</span>
+                <select data-path="resources.businessRelations">
+                  <option value="">可稍后补充</option>
+                  <option>0家</option>
+                  <option>1–5家</option>
+                  <option>6–20家</option>
+                  <option>20家以上</option>
+                  <option>未统计</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>这些资产是否有权用于商业化</span>
+                <select data-path="resources.assetAuthority">
+                  <option value="">请选择</option>
+                  <option>确定可以</option>
+                  <option>部分可以</option>
+                  <option>需要确认</option>
+                  <option>不可以</option>
+                  <option>不清楚</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>案例或记录是否可证明</span>
+                <select data-path="resources.caseEvidence">
+                  <option value="">请选择</option>
+                  <option>有完整记录</option>
+                  <option>有零散记录</option>
+                  <option>暂时没有</option>
+                  <option>不清楚</option>
+                </select>
+              </label>
+            </div>
+            <label class="field" style="margin-top:14px">
+              <span>最值得说明的资产或能力（请脱敏）</span>
+              <textarea data-path="resources.details" placeholder="例如：有3个企业AI培训案例；已有一套可演示的销售数据分析工作流。"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="step-panel" data-panel="4">
+          <div class="section-head">
+            <div>
+              <div class="section-number">5</div>
+              <h2>90天目标与经营偏好</h2>
+              <p class="section-description">这里不是承诺，而是给实验设置边界。可以选择区间，不需要披露敏感精确金额。</p>
+            </div>
+          </div>
+
+          <div class="field-label">未来90天的首要目标（单选）</div>
+          <div class="chip-group" id="primaryGoal"></div>
+
+          <div class="subsection">
+            <div class="field-grid">
+              <label class="field">
+                <span>90天希望实现的实收收入</span>
+                <select data-path="goals.revenueTarget">
+                  <option value="">请选择区间</option>
+                  <option>暂未设定</option>
+                  <option>1万元以内</option>
+                  <option>1–3万元</option>
+                  <option>3–10万元</option>
+                  <option>10–30万元</option>
+                  <option>30万元以上</option>
+                  <option>暂不方便透露</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>希望获得的付费客户数</span>
+                <select data-path="goals.customerTarget">
+                  <option value="">可稍后补充</option>
+                  <option>1–3位</option>
+                  <option>4–10位</option>
+                  <option>11–30位</option>
+                  <option>31–100位</option>
+                  <option>100位以上</option>
+                  <option>暂未设定</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="field-label">目标客户倾向（单选）</div>
+            <div class="chip-group" id="customerType"></div>
+          </div>
+
+          <div class="subsection">
+            <div class="field-label">最愿意优先测试的形式（最多 3 项）</div>
+            <div class="chip-group" id="offerPrefs"></div>
+          </div>
+
+          <div class="subsection">
+            <div class="field-label">明确不想做或暂不接受（最多 3 项）</div>
+            <div class="chip-group" id="avoidPrefs"></div>
+          </div>
+
+          <div class="subsection optional">
+            <div class="field-grid">
+              <label class="field">
+                <span>90天可投入测试预算</span>
+                <select data-path="goals.budget">
+                  <option value="">可稍后补充</option>
+                  <option>0–2000元</option>
+                  <option>2001–10000元</option>
+                  <option>1–3万元</option>
+                  <option>3万元以上</option>
+                  <option>视实验方案而定</option>
+                  <option>暂不方便透露</option>
+                </select>
+              </label>
+              <div class="field">
+                <span>可接受的销售方式（可多选）</span>
+                <div class="chip-group" id="salesMethods"></div>
+              </div>
+            </div>
+            <label class="field" style="margin-top:14px">
+              <span>最低可接受结果、现实约束或其他偏好</span>
+              <textarea data-path="goals.constraints" placeholder="例如：不希望长期直播；90天内至少要验证有人愿意付费；每周只能安排两次销售沟通。"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <nav class="nav-row" aria-label="题目导航">
+          <button class="nav-button" id="prevStep" type="button">← 上一部分</button>
+          <span class="help" id="stepHint">第 1 / 5 部分</span>
+          <button class="primary-button" id="nextStep" type="button">下一部分 →</button>
+        </nav>
+      </main>
+
+      <aside class="side-panel" aria-label="填写状态">
+        <div class="progress-ring-wrap">
+          <div style="position:relative">
+            <div class="progress-ring" id="progressRing"></div>
+            <div class="progress-value" id="progressValue">0%</div>
+          </div>
+          <div class="progress-copy">
+            <strong id="progressTitle">开始填写</strong>
+            <span id="progressSubtitle">约剩 8 分钟</span>
+          </div>
+        </div>
+
+        <ul class="status-list" id="statusList"></ul>
+
+        <div class="quality-box">
+          <span class="quality-label" id="qualityLabel">信息仍不完整</span>
+          <h3>数据质量提醒</h3>
+          <ul class="warning-list" id="warningList"></ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="answer-panel" id="answerPanel">
+      <div class="answer-head">
+        <div>
+          <h2>可复制的访谈答卷</h2>
+          <p class="section-description">内容会随选择即时更新。完成后复制并粘贴回当前对话即可。</p>
+        </div>
+        <div class="answer-actions">
+          <button class="ghost-button" type="button" id="downloadAnswer">下载备份</button>
+          <button class="primary-button" type="button" id="copyAnswer">复制答卷</button>
+        </div>
+      </div>
+      <textarea class="answer-output" id="answerOutput" readonly aria-label="生成的访谈答卷"></textarea>
+      <div class="footer-actions">
+        <button class="danger-button compact-button" type="button" id="resetForm">清除本机答卷</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "beichen-monetization-interview-v1";
+      var PLATFORM_NAMES = ["视频号", "抖音", "小红书", "B站", "公众号", "其他平台"];
+      var STEP_NAMES = ["账号现状", "用户需求", "变现历史", "团队资产", "目标偏好"];
+      var toastTimer = null;
+      var saveTimer = null;
+
+      var options = {
+        accountSource: ["后台数据（已核对）", "后台数据与估算混合", "记忆估算", "暂不清楚"],
+        followers: ["0", "少于1千", "1千–5千", "5千–1万", "1万–5万", "5万–10万", "10万以上", "暂不清楚"],
+        posts: ["0", "1–3条", "4–8条", "9–15条", "16条以上", "暂不清楚"],
+        views: ["少于500", "500–2千", "2千–1万", "1万–5万", "5万以上", "暂不清楚"],
+        leads: ["0", "1–5个", "6–20个", "21–50个", "50个以上", "未统计 / 不清楚"],
+        demandLevel: ["用户明确说过", "根据用户行为推断", "团队猜测 / 待验证"],
+        demandSource: ["评论", "私信", "微信 / 社群", "线下交流", "成交 / 售后记录", "其他"],
+        recency: ["近30天", "31–90天", "90天以前", "时间不清楚"],
+        frequency: ["1次", "2–5次", "6–20次", "20次以上", "不清楚"],
+        action: ["仅表达兴趣", "继续沟通", "留下联系方式", "询问价格", "索要方案", "已经付款", "无行动 / 不清楚"],
+        payer: ["个人", "公司", "两者都可能", "不清楚"],
+        offerType: ["一对一咨询", "企业培训", "AI方案实施 / 代服务", "课程 / 训练营", "付费社群", "模板 / 工作流 / 数字产品", "工具分销", "广告 / 品牌合作", "代运营", "其他"],
+        price: ["免费测试", "1–99元", "100–499元", "500–1999元", "2000–9999元", "1万元以上", "价格不固定", "不清楚"],
+        paid: ["0", "1–3人 / 家", "4–10人 / 家", "11–30人 / 家", "30以上", "不清楚"],
+        revenue: ["0元", "1–999元", "1000–4999元", "5000–19999元", "2万–10万元", "10万元以上", "不清楚"],
+        attemptStatus: ["仍在继续", "暂停", "停止", "一次性合作", "不清楚"],
+        dataStatus: ["账目 / 订单已核对", "部分核对、部分估算", "主要靠记忆估算", "待核实"]
+      };
+
+      var choiceConfigs = [
+        { id: "overallBasis", path: "meta.basis", single: true, values: ["后台 / 账目为主", "后台数据与估算混合", "主要凭记忆", "暂不清楚"] },
+        { id: "audienceSegments", path: "audience.segments", max: 3, exclusive: ["暂不清楚"], values: ["职场人", "创业者 / 个体老板", "企业管理者", "内容创作者", "AI从业者 / 技术人员", "教育从业者", "学生", "自由职业者 / 服务商", "暂不清楚"] },
+        { id: "audienceEvidence", path: "audience.evidence", exclusive: ["暂无可确认的证据"], values: ["评论", "私信", "微信 / 社群", "成交 / 账目", "线下交流", "用户资料 / 行为", "个人推测", "暂无可确认的证据"] },
+        { id: "historyStatus", path: "monetization.status", single: true, values: ["从未尝试收费", "尝试过收费", "记不清 / 待核实"] },
+        { id: "teamStrengths", path: "resources.strengths", max: 4, exclusive: ["暂不清楚"], values: ["内容策划", "短视频制作", "图文写作", "AI技术 / 工作流", "课程研发", "咨询诊断", "企业交付", "销售成交", "私域运营", "客户成功", "暂不清楚"] },
+        { id: "assetTypes", path: "resources.assets", max: 5, exclusive: ["暂时没有 / 不清楚"], values: ["私域好友", "社群", "企业客户关系", "成功案例", "课程 / 内容素材", "工作流 / 模板", "渠道伙伴", "专家资源", "已有产品", "暂时没有 / 不清楚"] },
+        { id: "primaryGoal", path: "goals.primary", single: true, values: ["尽快获得真实收入", "获得一批付费客户", "验证一个产品的付费意愿", "建立可重复收入", "暂时不确定"] },
+        { id: "customerType", path: "goals.customerType", single: true, values: ["优先个人客户", "优先企业客户", "两者都可以测试", "暂时不确定"] },
+        { id: "offerPrefs", path: "goals.offerPrefs", max: 3, values: ["一对一咨询", "企业培训", "AI方案实施 / 代服务", "课程 / 训练营", "付费社群", "模板 / 工作流 / 数字产品", "工具分销", "广告 / 品牌合作"] },
+        { id: "avoidPrefs", path: "goals.avoidPrefs", max: 3, exclusive: ["暂时没有明确排斥"], values: ["长期直播", "频繁销售电话", "重度定制交付", "低客单走量", "长期社群维护", "线下出差", "效果承诺 / 对赌", "广告 / 品牌合作", "暂时没有明确排斥"] },
+        { id: "salesMethods", path: "goals.salesMethods", values: ["微信私聊", "电话 / 视频沟通", "直播", "公开页面售卖", "线下拜访", "渠道合作"] }
+      ];
+
+      function localDate() {
+        var d = new Date();
+        var m = String(d.getMonth() + 1).padStart(2, "0");
+        var day = String(d.getDate()).padStart(2, "0");
+        return d.getFullYear() + "-" + m + "-" + day;
+      }
+
+      function newId(prefix) {
+        return prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+      }
+
+      function newAccount(active) {
+        return {
+          active: active,
+          customName: "",
+          source: "",
+          followers: "",
+          exactFollowers: "",
+          posts: "",
+          views: "",
+          leads: "",
+          topTopic: "",
+          sampleLink: ""
+        };
+      }
+
+      function newDemand() {
+        return {
+          id: newId("d"),
+          statement: "",
+          level: "",
+          source: "",
+          recency: "",
+          frequency: "",
+          action: "",
+          payer: ""
+        };
+      }
+
+      function newAttempt() {
+        return {
+          id: newId("a"),
+          type: "",
+          target: "",
+          period: "",
+          priceBand: "",
+          leadsBand: "",
+          paidBand: "",
+          revenueBand: "",
+          status: "",
+          dataStatus: "",
+          note: "",
+          exactPrice: "",
+          exactLeads: "",
+          exactPaid: "",
+          exactRevenue: "",
+          refunds: ""
+        };
+      }
+
+      function freshState() {
+        var accounts = {};
+        PLATFORM_NAMES.forEach(function (name) {
+          accounts[name] = newAccount(name !== "其他平台");
+        });
+        return {
+          version: 1,
+          mode: "standard",
+          currentStep: 0,
+          meta: { role: "", asOf: localDate(), basis: "" },
+          accounts: accounts,
+          audience: { segments: [], evidence: [], demands: [newDemand()] },
+          monetization: { status: "", attempts: [] },
+          resources: {
+            teamSize: "",
+            weeklyHours: "",
+            strengths: [],
+            assets: [],
+            privateReach: "",
+            businessRelations: "",
+            assetAuthority: "",
+            caseEvidence: "",
+            details: ""
+          },
+          goals: {
+            primary: "",
+            revenueTarget: "",
+            customerTarget: "",
+            customerType: "",
+            offerPrefs: [],
+            avoidPrefs: [],
+            budget: "",
+            salesMethods: [],
+            constraints: ""
+          }
+        };
+      }
+
+      function loadState() {
+        var base = freshState();
+        try {
+          var parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (!parsed || parsed.version !== 1) return base;
+          base.mode = parsed.mode || base.mode;
+          base.currentStep = Number.isInteger(parsed.currentStep) ? parsed.currentStep : 0;
+          base.meta = Object.assign(base.meta, parsed.meta || {});
+          PLATFORM_NAMES.forEach(function (name) {
+            base.accounts[name] = Object.assign(base.accounts[name], (parsed.accounts || {})[name] || {});
+          });
+          base.audience = Object.assign(base.audience, parsed.audience || {});
+          base.monetization = Object.assign(base.monetization, parsed.monetization || {});
+          base.resources = Object.assign(base.resources, parsed.resources || {});
+          base.goals = Object.assign(base.goals, parsed.goals || {});
+          if (!Array.isArray(base.audience.demands) || !base.audience.demands.length) base.audience.demands = [newDemand()];
+          if (!Array.isArray(base.monetization.attempts)) base.monetization.attempts = [];
+          return base;
+        } catch (error) {
+          return base;
+        }
+      }
+
+      var state = loadState();
+
+      function escapeHtml(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function getPath(path) {
+        return path.split(".").reduce(function (obj, key) {
+          return obj && obj[key] !== undefined ? obj[key] : undefined;
+        }, state);
+      }
+
+      function setPath(path, value) {
+        var parts = path.split(".");
+        var target = state;
+        for (var i = 0; i < parts.length - 1; i += 1) target = target[parts[i]];
+        target[parts[parts.length - 1]] = value;
+      }
+
+      function selectMarkup(attrs, current, values, placeholder) {
+        var html = "<select " + attrs + ">";
+        html += '<option value="">' + escapeHtml(placeholder || "请选择") + "</option>";
+        values.forEach(function (value) {
+          html += '<option value="' + escapeHtml(value) + '"' + (value === current ? " selected" : "") + ">" + escapeHtml(value) + "</option>";
+        });
+        html += "</select>";
+        return html;
+      }
+
+      function renderPlatformList() {
+        var html = "";
+        PLATFORM_NAMES.forEach(function (name) {
+          var item = state.accounts[name];
+          var displayName = name === "其他平台" && item.customName ? item.customName : name;
+          html += '<article class="platform-card' + (item.active ? "" : " inactive") + '">';
+          html += '<div class="platform-head">';
+          html += '<label><input type="checkbox" data-platform="' + escapeHtml(name) + '" data-field="active"' + (item.active ? " checked" : "") + '> <span>' + escapeHtml(displayName) + "</span></label>";
+          html += '<span class="data-tag">' + (item.active ? (item.source || "待选择数据依据") : "当前不运营") + "</span>";
+          html += "</div>";
+          if (item.active) {
+            html += '<div class="platform-body">';
+            if (name === "其他平台") {
+              html += '<label class="field" style="margin-bottom:14px"><span>平台名称</span><input data-platform="' + escapeHtml(name) + '" data-field="customName" value="' + escapeHtml(item.customName) + '" placeholder="例如：知乎"></label>';
+            }
+            html += '<div class="field-grid">';
+            html += '<label class="field"><span>数据依据</span>' + selectMarkup('data-platform="' + escapeHtml(name) + '" data-field="source"', item.source, options.accountSource, "请选择") + "</label>";
+            html += '<label class="field"><span>当前粉丝量</span>' + selectMarkup('data-platform="' + escapeHtml(name) + '" data-field="followers"', item.followers, options.followers, "请选择区间") + "</label>";
+            html += '<label class="field"><span>近30天发布量</span>' + selectMarkup('data-platform="' + escapeHtml(name) + '" data-field="posts"', item.posts, options.posts, "请选择区间") + "</label>";
+            html += '<label class="field"><span>单条内容常见播放 / 阅读</span>' + selectMarkup('data-platform="' + escapeHtml(name) + '" data-field="views"', item.views, options.views, "请选择区间") + "</label>";
+            html += '<label class="field"><span>近30天有效咨询</span>' + selectMarkup('data-platform="' + escapeHtml(name) + '" data-field="leads"', item.leads, options.leads, "请选择区间") + "</label>";
+            html += '<label class="field"><span>表现较好的内容主题</span><input data-platform="' + escapeHtml(name) + '" data-field="topTopic" value="' + escapeHtml(item.topTopic) + '" placeholder="可稍后补充"></label>';
+            html += "</div>";
+            html += '<div class="field-grid audit-only" style="margin-top:14px">';
+            html += '<label class="field"><span>精确粉丝数（如已查后台）</span><input type="number" min="0" inputmode="numeric" data-platform="' + escapeHtml(name) + '" data-field="exactFollowers" value="' + escapeHtml(item.exactFollowers) + '" placeholder="可选"></label>';
+            html += '<label class="field"><span>代表内容链接</span><input type="url" data-platform="' + escapeHtml(name) + '" data-field="sampleLink" value="' + escapeHtml(item.sampleLink) + '" placeholder="可选，请勿贴含隐私链接"></label>';
+            html += "</div>";
+            html += "</div>";
+          }
+          html += "</article>";
+        });
+        document.getElementById("platformList").innerHTML = html;
+      }
+
+      function renderChoiceGroups() {
+        choiceConfigs.forEach(function (config) {
+          var element = document.getElementById(config.id);
+          if (!element) return;
+          var selected = getPath(config.path);
+          var selectedArray = config.single ? [selected] : (Array.isArray(selected) ? selected : []);
+          element.innerHTML = config.values.map(function (value) {
+            var active = selectedArray.indexOf(value) !== -1;
+            return '<button type="button" class="chip' + (active ? " selected" : "") + '" data-choice-id="' + config.id + '" data-value="' + escapeHtml(value) + '" aria-pressed="' + (active ? "true" : "false") + '">' + escapeHtml(value) + "</button>";
+          }).join("");
+        });
+      }
+
+      function renderDemandList() {
+        var html = "";
+        state.audience.demands.forEach(function (item, index) {
+          html += '<article class="repeat-card">';
+          html += '<div class="repeat-head"><strong>证据 ' + (index + 1) + '</strong><button type="button" class="danger-button compact-button" data-remove-demand="' + escapeHtml(item.id) + '">移除</button></div>';
+          html += '<div class="repeat-body">';
+          html += '<label class="field"><span>用户原话或忠实概述</span><textarea data-demand-id="' + escapeHtml(item.id) + '" data-field="statement" placeholder="例如：客户问能否把每周报表自动整理成老板能看的结论。">' + escapeHtml(item.statement) + "</textarea></label>";
+          html += '<div class="field-grid three" style="margin-top:14px">';
+          html += '<label class="field"><span>证据性质</span>' + selectMarkup('data-demand-id="' + escapeHtml(item.id) + '" data-field="level"', item.level, options.demandLevel, "请选择") + "</label>";
+          html += '<label class="field"><span>来源</span>' + selectMarkup('data-demand-id="' + escapeHtml(item.id) + '" data-field="source"', item.source, options.demandSource, "请选择") + "</label>";
+          html += '<label class="field"><span>最近出现</span>' + selectMarkup('data-demand-id="' + escapeHtml(item.id) + '" data-field="recency"', item.recency, options.recency, "请选择") + "</label>";
+          html += '<label class="field"><span>大致出现次数</span>' + selectMarkup('data-demand-id="' + escapeHtml(item.id) + '" data-field="frequency"', item.frequency, options.frequency, "请选择") + "</label>";
+          html += '<label class="field"><span>用户最强行动</span>' + selectMarkup('data-demand-id="' + escapeHtml(item.id) + '" data-field="action"', item.action, options.action, "请选择") + "</label>";
+          html += '<label class="field"><span>可能付款方</span>' + selectMarkup('data-demand-id="' + escapeHtml(item.id) + '" data-field="payer"', item.payer, options.payer, "请选择") + "</label>";
+          html += "</div></div></article>";
+        });
+        document.getElementById("demandList").innerHTML = html;
+        var noEvidence = state.audience.evidence.indexOf("暂无可确认的证据") !== -1;
+        document.getElementById("demandEvidenceArea").hidden = noEvidence;
+      }
+
+      function renderAttemptList() {
+        var visible = state.monetization.status === "尝试过收费";
+        document.getElementById("attemptArea").hidden = !visible;
+        if (!visible) return;
+        var html = "";
+        state.monetization.attempts.forEach(function (item, index) {
+          html += '<article class="repeat-card">';
+          html += '<div class="repeat-head"><strong>收费尝试 ' + (index + 1) + '</strong><button type="button" class="danger-button compact-button" data-remove-attempt="' + escapeHtml(item.id) + '">移除</button></div>';
+          html += '<div class="repeat-body"><div class="field-grid three">';
+          html += '<label class="field"><span>卖了什么</span>' + selectMarkup('data-attempt-id="' + escapeHtml(item.id) + '" data-field="type"', item.type, options.offerType, "请选择") + "</label>";
+          html += '<label class="field optional"><span>目标客户</span><input data-attempt-id="' + escapeHtml(item.id) + '" data-field="target" value="' + escapeHtml(item.target) + '" placeholder="例如：10–50人企业负责人"></label>';
+          html += '<label class="field optional"><span>测试时间</span><input type="month" data-attempt-id="' + escapeHtml(item.id) + '" data-field="period" value="' + escapeHtml(item.period) + '"></label>';
+          html += '<label class="field"><span>实际价格</span>' + selectMarkup('data-attempt-id="' + escapeHtml(item.id) + '" data-field="priceBand"', item.priceBand, options.price, "请选择区间") + "</label>";
+          html += '<label class="field"><span>明确咨询人数</span>' + selectMarkup('data-attempt-id="' + escapeHtml(item.id) + '" data-field="leadsBand"', item.leadsBand, options.leads, "请选择区间") + "</label>";
+          html += '<label class="field"><span>付款人数 / 企业数</span>' + selectMarkup('data-attempt-id="' + escapeHtml(item.id) + '" data-field="paidBand"', item.paidBand, options.paid, "请选择区间") + "</label>";
+          html += '<label class="field"><span>实收收入</span>' + selectMarkup('data-attempt-id="' + escapeHtml(item.id) + '" data-field="revenueBand"', item.revenueBand, options.revenue, "请选择区间") + "</label>";
+          html += '<label class="field optional"><span>当前状态</span>' + selectMarkup('data-attempt-id="' + escapeHtml(item.id) + '" data-field="status"', item.status, options.attemptStatus, "请选择") + "</label>";
+          html += '<label class="field"><span>数据可靠性</span>' + selectMarkup('data-attempt-id="' + escapeHtml(item.id) + '" data-field="dataStatus"', item.dataStatus, options.dataStatus, "请选择") + "</label>";
+          html += "</div>";
+          html += '<div class="field-grid three audit-only" style="margin-top:14px">';
+          html += '<label class="field"><span>精确单价（元）</span><input type="number" min="0" inputmode="decimal" data-attempt-id="' + escapeHtml(item.id) + '" data-field="exactPrice" value="' + escapeHtml(item.exactPrice) + '"></label>';
+          html += '<label class="field"><span>精确咨询数</span><input type="number" min="0" inputmode="numeric" data-attempt-id="' + escapeHtml(item.id) + '" data-field="exactLeads" value="' + escapeHtml(item.exactLeads) + '"></label>';
+          html += '<label class="field"><span>精确付款数</span><input type="number" min="0" inputmode="numeric" data-attempt-id="' + escapeHtml(item.id) + '" data-field="exactPaid" value="' + escapeHtml(item.exactPaid) + '"></label>';
+          html += '<label class="field"><span>精确实收（元）</span><input type="number" min="0" inputmode="decimal" data-attempt-id="' + escapeHtml(item.id) + '" data-field="exactRevenue" value="' + escapeHtml(item.exactRevenue) + '"></label>';
+          html += '<label class="field"><span>退款数</span><input type="number" min="0" inputmode="numeric" data-attempt-id="' + escapeHtml(item.id) + '" data-field="refunds" value="' + escapeHtml(item.refunds) + '"></label>';
+          html += "</div>";
+          html += '<label class="field optional" style="margin-top:14px"><span>结果、用户反馈或暂停原因</span><textarea data-attempt-id="' + escapeHtml(item.id) + '" data-field="note" placeholder="尽量写用户反馈或观察到的数据，不只写团队判断。">' + escapeHtml(item.note) + "</textarea></label>";
+          html += "</div></article>";
+        });
+        document.getElementById("attemptList").innerHTML = html;
+      }
+
+      function activeAccounts() {
+        return PLATFORM_NAMES.filter(function (name) {
+          return state.accounts[name].active;
+        }).map(function (name) {
+          return { name: name, item: state.accounts[name] };
+        });
+      }
+
+      function accountComplete(item) {
+        if (!item.source) return false;
+        if (item.source === "暂不清楚") return true;
+        return Boolean(item.followers && item.posts && item.views && item.leads);
+      }
+
+      function demandComplete(item) {
+        return Boolean(item.statement.trim() && item.level && item.source && item.recency && item.frequency && item.action);
+      }
+
+      function attemptComplete(item) {
+        return Boolean(item.type && item.priceBand && item.leadsBand && item.paidBand && item.revenueBand && item.dataStatus);
+      }
+
+      function completionState() {
+        var active = activeAccounts();
+        var accountDone = Boolean(state.meta.role && state.meta.basis && active.length && active.every(function (entry) { return accountComplete(entry.item); }));
+        var noEvidence = state.audience.evidence.indexOf("暂无可确认的证据") !== -1;
+        var audienceDone = Boolean(state.audience.segments.length && state.audience.evidence.length && (noEvidence || state.audience.demands.some(demandComplete)));
+        var monetizationDone = Boolean(
+          state.monetization.status === "从未尝试收费" ||
+          state.monetization.status === "记不清 / 待核实" ||
+          (state.monetization.status === "尝试过收费" && state.monetization.attempts.some(attemptComplete))
+        );
+        var resourcesDone = Boolean(state.resources.teamSize && state.resources.weeklyHours && state.resources.strengths.length && state.resources.assets.length);
+        var goalsDone = Boolean(state.goals.primary && state.goals.revenueTarget && state.goals.customerType && (state.goals.offerPrefs.length || state.goals.avoidPrefs.length));
+        return [accountDone, audienceDone, monetizationDone, resourcesDone, goalsDone];
+      }
+
+      function buildWarnings() {
+        var warnings = [];
+        if (!state.meta.role) warnings.push("请选择你的角色。");
+        if (!state.meta.basis) warnings.push("请选择本次回答的数据依据。");
+        var active = activeAccounts();
+        if (!active.length) warnings.push("请至少保留一个当前运营平台。");
+        active.forEach(function (entry) {
+          var label = entry.name === "其他平台" && entry.item.customName ? entry.item.customName : entry.name;
+          if (!entry.item.source) warnings.push(label + "：还未选择数据依据。");
+          else if (!accountComplete(entry.item)) warnings.push(label + "：4项核心区间尚未填完整；也可诚实选择“不清楚”。");
+        });
+        if (!state.audience.segments.length) warnings.push("尚未选择主要受众。");
+        if (!state.audience.evidence.length) warnings.push("尚未说明用户画像的判断依据。");
+        if (state.audience.evidence.indexOf("暂无可确认的证据") !== -1) warnings.push("目前缺少可确认的需求证据，后续应优先采集评论、私信或访谈原话。");
+        if (state.audience.evidence.indexOf("个人推测") !== -1) warnings.push("用户画像包含个人推测，后续不能直接当作已确认需求。");
+        if (state.audience.evidence.length && state.audience.evidence.indexOf("暂无可确认的证据") === -1 && !state.audience.demands.some(demandComplete)) {
+          warnings.push("请至少补完1条需求证据，或选择“暂无可确认的证据”。");
+        }
+        if (!state.monetization.status) warnings.push("尚未说明是否尝试过收费。");
+        if (state.monetization.status === "尝试过收费" && !state.monetization.attempts.some(attemptComplete)) warnings.push("至少补完1次收费尝试的价格、咨询、付款、实收和数据可靠性。");
+        if (!state.resources.teamSize || !state.resources.weeklyHours) warnings.push("团队人数或每周可投入时间尚未确认。");
+        if (!state.resources.strengths.length || !state.resources.assets.length) warnings.push("团队强项或现有资产尚未选择。");
+        if (state.resources.assets.length && state.resources.assets.indexOf("暂时没有 / 不清楚") === -1 && !state.resources.assetAuthority) warnings.push("已有资产能否用于商业化仍待确认。");
+        if (!state.goals.primary || !state.goals.revenueTarget || !state.goals.customerType) warnings.push("90天目标、收入区间或客户倾向尚未完整。");
+        if (!state.goals.offerPrefs.length && !state.goals.avoidPrefs.length) warnings.push("至少选择一个愿意测试或明确不做的方向。");
+        state.monetization.attempts.forEach(function (item, index) {
+          var leads = Number(item.exactLeads);
+          var paid = Number(item.exactPaid);
+          var price = Number(item.exactPrice);
+          var revenue = Number(item.exactRevenue);
+          if (item.exactLeads !== "" && item.exactPaid !== "" && paid > leads) warnings.push("收费尝试" + (index + 1) + "：付款数高于咨询数，请检查统计口径。");
+          if (item.exactPrice !== "" && item.exactPaid !== "" && item.exactRevenue !== "" && price * paid > 0) {
+            var diff = Math.abs(revenue - price * paid) / (price * paid);
+            if (diff > .3) warnings.push("收费尝试" + (index + 1) + "：实收与单价×付款数差异较大，可能存在多档价格、退款或统计口径差异。");
+          }
+        });
+        return warnings;
+      }
+
+      function renderProgress() {
+        var states = completionState();
+        var completed = states.filter(Boolean).length;
+        var percent = completed * 20;
+        document.getElementById("progressRing").style.setProperty("--progress", (percent * 3.6) + "deg");
+        document.getElementById("progressValue").textContent = percent + "%";
+        document.getElementById("progressTitle").textContent = completed === 5 ? "可以进入下一轮" : "已完成 " + completed + " / 5";
+        var minutesPerStep = state.mode === "quick" ? 1 : (state.mode === "audit" ? 3 : 1.6);
+        var remaining = Math.max(1, Math.ceil((5 - completed) * minutesPerStep));
+        document.getElementById("progressSubtitle").textContent = completed === 5 ? "建议先检查，再复制答卷" : "约剩 " + remaining + " 分钟";
+        document.getElementById("statusList").innerHTML = STEP_NAMES.map(function (name, index) {
+          return '<li class="status-item' + (states[index] ? " done" : "") + '"><span class="status-dot"></span><span>' + escapeHtml(name) + (states[index] ? " · 已具备基本信息" : " · 待补充") + "</span></li>";
+        }).join("");
+        document.querySelectorAll(".step-button").forEach(function (button, index) {
+          button.classList.toggle("done", states[index]);
+          button.classList.toggle("active", index === state.currentStep);
+        });
+        var warnings = buildWarnings();
+        var quality = document.getElementById("qualityLabel");
+        var reliableSignals = state.audience.demands.filter(function (d) { return d.level === "用户明确说过" && demandComplete(d); }).length;
+        var label = "信息仍不完整";
+        var ready = false;
+        if (completed === 5 && reliableSignals > 0) {
+          label = "足够进入下一轮";
+          ready = true;
+        } else if (completed >= 3) {
+          label = "可做初步判断";
+        }
+        quality.textContent = label;
+        quality.classList.toggle("ready", ready);
+        document.getElementById("warningList").innerHTML = (warnings.length ? warnings.slice(0, 8) : ["当前未发现明显的数据口径问题。"]).map(function (warning) {
+          return '<li class="warning-item">' + escapeHtml(warning) + "</li>";
+        }).join("");
+      }
+
+      function valueOr(value, fallback) {
+        return value && String(value).trim() ? String(value).trim() : (fallback || "未填写");
+      }
+
+      function joinOr(values, fallback) {
+        return Array.isArray(values) && values.length ? values.join("、") : (fallback || "未填写");
+      }
+
+      function displayPlatformName(entry) {
+        return entry.name === "其他平台" ? valueOr(entry.item.customName, "其他平台（未命名）") : entry.name;
+      }
+
+      function buildAnswer() {
+        var lines = [];
+        lines.push("# 广州北辰智界有限公司｜第一轮商业化访谈答卷");
+        lines.push("");
+        lines.push("- 填写者角色：" + valueOr(state.meta.role));
+        lines.push("- 数据截止日期：" + valueOr(state.meta.asOf));
+        lines.push("- 整体数据依据：" + valueOr(state.meta.basis));
+        lines.push("- 口径：粉丝量为当前值；发布量与有效咨询均指近30天；有效咨询不含普通点赞和泛泛评论。");
+        lines.push("");
+        lines.push("## 1. 账号现状");
+        var active = activeAccounts();
+        if (!active.length) {
+          lines.push("- 当前未选择运营平台。");
+        } else {
+          active.forEach(function (entry) {
+            var item = entry.item;
+            var exact = item.exactFollowers ? "（精确值：" + item.exactFollowers + "）" : "";
+            lines.push("- " + displayPlatformName(entry) + "：粉丝量 " + valueOr(item.followers) + exact + "；近30天发布 " + valueOr(item.posts) + "；单条常见播放/阅读 " + valueOr(item.views) + "；近30天有效咨询 " + valueOr(item.leads) + "；数据依据：" + valueOr(item.source) + "；较好主题：" + valueOr(item.topTopic, "未补充") + (item.sampleLink ? "；代表内容：" + item.sampleLink : "") + "。");
+          });
+        }
+        lines.push("");
+        lines.push("## 2. 用户与需求证据");
+        lines.push("- 主要受众：" + joinOr(state.audience.segments) + "。");
+        lines.push("- 判断依据：" + joinOr(state.audience.evidence) + "。");
+        if (state.audience.evidence.indexOf("暂无可确认的证据") !== -1) {
+          lines.push("- 当前没有可确认的需求证据；这是待补数据，不代表用户没有需求。");
+        } else {
+          var demands = state.audience.demands.filter(function (item) { return item.statement.trim(); });
+          if (!demands.length) {
+            lines.push("- 需求证据：未填写。");
+          } else {
+            demands.forEach(function (item, index) {
+              lines.push("- 证据" + (index + 1) + "：[" + valueOr(item.level, "性质未标注") + "] “" + valueOr(item.statement) + "”；来源：" + valueOr(item.source) + "；最近出现：" + valueOr(item.recency) + "；频次：" + valueOr(item.frequency) + "；最强行动：" + valueOr(item.action) + "；可能付款方：" + valueOr(item.payer) + "。");
+            });
+          }
+        }
+        lines.push("");
+        lines.push("## 3. 历史变现");
+        lines.push("- 收费历史：" + valueOr(state.monetization.status) + "。");
+        if (state.monetization.status === "尝试过收费") {
+          if (!state.monetization.attempts.length) {
+            lines.push("- 收费明细：未填写。");
+          } else {
+            state.monetization.attempts.forEach(function (item, index) {
+              var exactParts = [];
+              if (item.exactPrice !== "") exactParts.push("精确单价 " + item.exactPrice + "元");
+              if (item.exactLeads !== "") exactParts.push("咨询 " + item.exactLeads);
+              if (item.exactPaid !== "") exactParts.push("付款 " + item.exactPaid);
+              if (item.exactRevenue !== "") exactParts.push("实收 " + item.exactRevenue + "元");
+              if (item.refunds !== "") exactParts.push("退款 " + item.refunds);
+              lines.push("- 尝试" + (index + 1) + "：" + valueOr(item.type) + "；目标客户：" + valueOr(item.target, "未补充") + "；时间：" + valueOr(item.period, "未补充") + "；价格：" + valueOr(item.priceBand) + "；明确咨询：" + valueOr(item.leadsBand) + "；付款：" + valueOr(item.paidBand) + "；实收：" + valueOr(item.revenueBand) + "；状态：" + valueOr(item.status, "未补充") + "；数据可靠性：" + valueOr(item.dataStatus) + (exactParts.length ? "；精确数据：" + exactParts.join("、") : "") + "；补充：" + valueOr(item.note, "无") + "。");
+            });
+          }
+        }
+        lines.push("");
+        lines.push("## 4. 团队与可用资产");
+        lines.push("- 稳定参与人数：" + valueOr(state.resources.teamSize) + "；每周可用于商业化：" + valueOr(state.resources.weeklyHours) + "。");
+        lines.push("- 已具备强项：" + joinOr(state.resources.strengths) + "。");
+        lines.push("- 当前已有资产：" + joinOr(state.resources.assets) + "。");
+        lines.push("- 私域规模：" + valueOr(state.resources.privateReach, "未补充") + "；可联系企业关系：" + valueOr(state.resources.businessRelations, "未补充") + "。");
+        lines.push("- 资产商业化权限：" + valueOr(state.resources.assetAuthority, "未确认") + "；案例记录：" + valueOr(state.resources.caseEvidence, "未确认") + "。");
+        lines.push("- 资产 / 能力补充：" + valueOr(state.resources.details, "无") + "。");
+        lines.push("");
+        lines.push("## 5. 90天目标与经营偏好");
+        lines.push("- 首要目标：" + valueOr(state.goals.primary) + "。");
+        lines.push("- 希望实收收入：" + valueOr(state.goals.revenueTarget) + "；希望付费客户数：" + valueOr(state.goals.customerTarget, "未设定") + "。");
+        lines.push("- 客户倾向：" + valueOr(state.goals.customerType) + "。");
+        lines.push("- 愿意优先测试：" + joinOr(state.goals.offerPrefs) + "。");
+        lines.push("- 明确不想做 / 暂不接受：" + joinOr(state.goals.avoidPrefs) + "。");
+        lines.push("- 可投入测试预算：" + valueOr(state.goals.budget, "未补充") + "；可接受销售方式：" + joinOr(state.goals.salesMethods, "未补充") + "。");
+        lines.push("- 最低结果、现实约束或其他偏好：" + valueOr(state.goals.constraints, "无") + "。");
+        lines.push("");
+        lines.push("## 待核实与数据缺口");
+        var warnings = buildWarnings();
+        if (warnings.length) {
+          warnings.forEach(function (warning) { lines.push("- " + warning); });
+        } else {
+          lines.push("- 当前没有明显缺口；仍应在重要决策前核对后台、订单和用户原始记录。");
+        }
+        lines.push("");
+        lines.push("---");
+        lines.push("请据此更新公司经营档案，并严格区分已确认事实、经营者估算、合理推断和待验证假设。先指出最影响商业判断的缺口，再提出下一轮3–5个关键问题，或一个低成本、可观察付费意愿的验证动作；不要直接确定最终变现模式。");
+        return lines.join("\n");
+      }
+
+      function renderAnswer() {
+        document.getElementById("answerOutput").value = buildAnswer();
+      }
+
+      function renderMode() {
+        document.body.classList.remove("mode-quick", "mode-standard", "mode-audit");
+        document.body.classList.add("mode-" + state.mode);
+        document.querySelectorAll(".mode-button").forEach(function (button) {
+          button.classList.toggle("active", button.getAttribute("data-mode") === state.mode);
+        });
+      }
+
+      function renderStep() {
+        state.currentStep = Math.max(0, Math.min(4, state.currentStep));
+        document.querySelectorAll(".step-panel").forEach(function (panel, index) {
+          panel.classList.toggle("active", index === state.currentStep);
+        });
+        document.getElementById("prevStep").disabled = state.currentStep === 0;
+        document.getElementById("prevStep").style.visibility = state.currentStep === 0 ? "hidden" : "visible";
+        document.getElementById("nextStep").textContent = state.currentStep === 4 ? "查看并复制答卷 ↓" : "下一部分 →";
+        document.getElementById("stepHint").textContent = "第 " + (state.currentStep + 1) + " / 5 部分";
+      }
+
+      function populateBoundInputs() {
+        document.querySelectorAll("[data-path]").forEach(function (input) {
+          var value = getPath(input.getAttribute("data-path"));
+          input.value = value == null ? "" : value;
+        });
+      }
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        var badge = document.getElementById("saveStatus");
+        badge.textContent = "已自动保存 " + new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(function () {
+          badge.textContent = "本机自动保存";
+        }, 2400);
+      }
+
+      function updatePanels() {
+        renderMode();
+        renderStep();
+        renderProgress();
+        renderAnswer();
+      }
+
+      function commit() {
+        saveState();
+        updatePanels();
+      }
+
+      function showToast(message) {
+        var toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+      }
+
+      document.addEventListener("input", function (event) {
+        var path = event.target.getAttribute("data-path");
+        if (!path) return;
+        setPath(path, event.target.value);
+        commit();
+      });
+
+      document.addEventListener("change", function (event) {
+        var path = event.target.getAttribute("data-path");
+        if (!path) return;
+        setPath(path, event.target.value);
+        commit();
+      });
+
+      document.getElementById("platformList").addEventListener("input", function (event) {
+        var platform = event.target.getAttribute("data-platform");
+        var field = event.target.getAttribute("data-field");
+        if (!platform || !field) return;
+        state.accounts[platform][field] = event.target.type === "checkbox" ? event.target.checked : event.target.value;
+        if (field === "active") renderPlatformList();
+        commit();
+      });
+
+      document.getElementById("platformList").addEventListener("change", function (event) {
+        var platform = event.target.getAttribute("data-platform");
+        var field = event.target.getAttribute("data-field");
+        if (!platform || !field) return;
+        state.accounts[platform][field] = event.target.type === "checkbox" ? event.target.checked : event.target.value;
+        if (field === "active") renderPlatformList();
+        commit();
+      });
+
+      document.addEventListener("click", function (event) {
+        var chip = event.target.closest("[data-choice-id]");
+        if (!chip) return;
+        var config = choiceConfigs.find(function (item) { return item.id === chip.getAttribute("data-choice-id"); });
+        if (!config) return;
+        var value = chip.getAttribute("data-value");
+        if (config.single) {
+          setPath(config.path, value);
+        } else {
+          var selected = (getPath(config.path) || []).slice();
+          var index = selected.indexOf(value);
+          var exclusive = config.exclusive || [];
+          if (index !== -1) {
+            selected.splice(index, 1);
+          } else {
+            if (exclusive.indexOf(value) !== -1) {
+              selected = [value];
+            } else {
+              selected = selected.filter(function (item) { return exclusive.indexOf(item) === -1; });
+              if (config.max && selected.length >= config.max) {
+                showToast("这题最多选择 " + config.max + " 项，请先取消一项");
+                return;
+              }
+              selected.push(value);
+            }
+          }
+          setPath(config.path, selected);
+        }
+        if (config.id === "historyStatus" && state.monetization.status === "尝试过收费" && !state.monetization.attempts.length) {
+          state.monetization.attempts.push(newAttempt());
+        }
+        renderChoiceGroups();
+        renderDemandList();
+        renderAttemptList();
+        commit();
+      });
+
+      document.getElementById("demandList").addEventListener("input", function (event) {
+        var id = event.target.getAttribute("data-demand-id");
+        var field = event.target.getAttribute("data-field");
+        if (!id || !field) return;
+        var item = state.audience.demands.find(function (row) { return row.id === id; });
+        if (!item) return;
+        item[field] = event.target.value;
+        commit();
+      });
+
+      document.getElementById("demandList").addEventListener("change", function (event) {
+        var id = event.target.getAttribute("data-demand-id");
+        var field = event.target.getAttribute("data-field");
+        if (!id || !field) return;
+        var item = state.audience.demands.find(function (row) { return row.id === id; });
+        if (!item) return;
+        item[field] = event.target.value;
+        commit();
+      });
+
+      document.getElementById("demandList").addEventListener("click", function (event) {
+        var button = event.target.closest("[data-remove-demand]");
+        if (!button) return;
+        var id = button.getAttribute("data-remove-demand");
+        state.audience.demands = state.audience.demands.filter(function (item) { return item.id !== id; });
+        if (!state.audience.demands.length) state.audience.demands.push(newDemand());
+        renderDemandList();
+        commit();
+      });
+
+      document.getElementById("attemptList").addEventListener("input", function (event) {
+        var id = event.target.getAttribute("data-attempt-id");
+        var field = event.target.getAttribute("data-field");
+        if (!id || !field) return;
+        var item = state.monetization.attempts.find(function (row) { return row.id === id; });
+        if (!item) return;
+        item[field] = event.target.value;
+        commit();
+      });
+
+      document.getElementById("attemptList").addEventListener("change", function (event) {
+        var id = event.target.getAttribute("data-attempt-id");
+        var field = event.target.getAttribute("data-field");
+        if (!id || !field) return;
+        var item = state.monetization.attempts.find(function (row) { return row.id === id; });
+        if (!item) return;
+        item[field] = event.target.value;
+        commit();
+      });
+
+      document.getElementById("attemptList").addEventListener("click", function (event) {
+        var button = event.target.closest("[data-remove-attempt]");
+        if (!button) return;
+        var id = button.getAttribute("data-remove-attempt");
+        state.monetization.attempts = state.monetization.attempts.filter(function (item) { return item.id !== id; });
+        if (!state.monetization.attempts.length) state.monetization.attempts.push(newAttempt());
+        renderAttemptList();
+        commit();
+      });
+
+      document.getElementById("addDemand").addEventListener("click", function () {
+        state.audience.demands.push(newDemand());
+        renderDemandList();
+        commit();
+      });
+
+      document.getElementById("addAttempt").addEventListener("click", function () {
+        state.monetization.attempts.push(newAttempt());
+        renderAttemptList();
+        commit();
+      });
+
+      document.querySelectorAll(".mode-button").forEach(function (button) {
+        button.addEventListener("click", function () {
+          state.mode = button.getAttribute("data-mode");
+          commit();
+        });
+      });
+
+      document.querySelectorAll(".step-button").forEach(function (button) {
+        button.addEventListener("click", function () {
+          state.currentStep = Number(button.getAttribute("data-step"));
+          commit();
+          document.querySelector(".form-shell").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      document.getElementById("prevStep").addEventListener("click", function () {
+        state.currentStep = Math.max(0, state.currentStep - 1);
+        commit();
+        document.querySelector(".form-shell").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("nextStep").addEventListener("click", function () {
+        if (state.currentStep < 4) {
+          state.currentStep += 1;
+          commit();
+          document.querySelector(".form-shell").scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          document.getElementById("answerPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
+      document.getElementById("copyAnswer").addEventListener("click", function () {
+        var output = document.getElementById("answerOutput");
+        var text = output.value;
+        function fallbackCopy() {
+          output.focus();
+          output.select();
+          document.execCommand("copy");
+          window.getSelection().removeAllRanges();
+          showToast("已复制，可回到对话中粘贴");
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("已复制，可回到对话中粘贴");
+          }).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+
+      document.getElementById("downloadAnswer").addEventListener("click", function () {
+        var blob = new Blob([document.getElementById("answerOutput").value], { type: "text/markdown;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = "北辰智界-第一轮商业化访谈-" + valueOr(state.meta.asOf, localDate()) + ".md";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast("答卷备份已下载");
+      });
+
+      document.getElementById("resetForm").addEventListener("click", function () {
+        var confirmed = window.confirm("确定清除这台设备上保存的全部答卷内容吗？此操作无法撤销。");
+        if (!confirmed) return;
+        localStorage.removeItem(STORAGE_KEY);
+        state = freshState();
+        renderPlatformList();
+        renderChoiceGroups();
+        renderDemandList();
+        renderAttemptList();
+        populateBoundInputs();
+        updatePanels();
+        showToast("本机答卷已清除");
+      });
+
+      renderPlatformList();
+      renderChoiceGroups();
+      renderDemandList();
+      renderAttemptList();
+      populateBoundInputs();
+      updatePanels();
+    })();
+  </script>
+</body>
+</html>
